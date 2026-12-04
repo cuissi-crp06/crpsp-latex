@@ -1,4 +1,4 @@
-\ProvidesPackage{livros_crp_acessivel_book}[2026/11/12 v0.6.0-alfa Pacote editorial CRP-SP, variante PDF/UA (book)]
+\ProvidesPackage{livros_crp_acessivel_book}[2026/12/03 v0.6.1-alfa Pacote editorial CRP-SP, variante PDF/UA (book)]
 
 % Diretório deste .sty, capturado ANTES de qualquer \RequirePackage.
 % \CurrentFilePath (ltfilehook, kernel 2020+) vale enquanto ESTE
@@ -586,19 +586,40 @@
 %      padrão do book.
 % O limiar 2026/05/25 é a versão em que a renomeação foi OBSERVADA;
 % as intermediárias (v0.9c–v0.9f) não foram testadas.
+% [2026-12-03] A chave "text" da instancia 'chapter' tinha outro nome
+% ("prefix") nas versoes do sec-template entre 0.9g (2026-05-25) e, ao
+% menos, 0.9q (2026-09-22); a v0.9y (2026-10-27) ja usa "text". Medido:
+% nas imagens podman crpsp-latex:dev (0.9g no latex, 0.9q no latex-dev)
+% a chave e "prefix" e \EditInstance dava "Unknown template key 'text'"
+% (cuissi-crp06/crpsp-latex#54); no TeX Live nativo atualizado (0.9y) e
+% "text". A data da renomeacao nao foi medida, por isso o teste e pela
+% existencia de \l__head_text_tl (variavel interna que so existe quando
+% a chave se chama "text"), e nao por \@ifpackagelater.
+\newcommand\crp@editarcapitulo{%
+    \@ifundefined{l__head_text_tl}%
+        {\EditInstance{heading}{chapter}
+            {%
+                , after-penalty-vspace = 50pt
+                , prefix               = \NoValue
+                , number-format        = \@chapapp\space\thechapter
+                , heading-decls        = \raggedright\parindent0pt\bfseries\sffamily
+                , number-decls         = \huge\color{crp1}
+                , title-decls          = \Huge\color{crp1}
+            }}%
+        {\EditInstance{heading}{chapter}
+            {%
+                , after-penalty-vspace = 50pt
+                , text                 = \NoValue
+                , number-format        = \@chapapp\space\thechapter
+                , heading-decls        = \raggedright\parindent0pt\bfseries\sffamily
+                , number-decls         = \huge\color{crp1}
+                , title-decls          = \Huge\color{crp1}
+            }}%
+}
 \AddToHook{class/book/after}[crp/chapter]{%
     \@ifpackageloaded{latex-lab-testphase-sec-template}
         {\@ifpackagelater{latex-lab-testphase-sec-template}{2026/05/25}
-            {\EditInstance{heading}{chapter}
-                {%
-                    , after-penalty-vspace = 50pt
-                    , text                 = \NoValue
-                    , number-format        = \@chapapp\space\thechapter
-                    , heading-decls        = \raggedright\parindent0pt\bfseries\sffamily
-                    , number-decls         = \huge\color{crp1}
-                    , title-decls          = \Huge\color{crp1}
-                }%
-            }
+            {\crp@editarcapitulo}
             {\PackageWarning{livros_crp_acessivel_book}%
                 {O modulo latex-lab-testphase-sec-template e anterior a
                  2026/05/25 (chaves de template com outros nomes).\MessageBreak

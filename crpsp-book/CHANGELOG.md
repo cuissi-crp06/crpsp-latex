@@ -24,6 +24,19 @@ com a fase dada pela circulação da publicação:
 As cópias de produção tiveram a declaração corrigida no mesmo dia; os corpos
 não foram tocados.
 
+## 0.6.1-alfa — 2026/12/03
+
+`book-crpsp_acessivel.sty`. Issue #54: o `\EditInstance{heading}{chapter}` do PR #52
+dava `Unknown template key 'text'` com o `latex-lab-testphase-sec-template` mais
+antigo. Medido: a chave que a v0.9y (2026-10-27) chama de `text` chamava-se
+`prefix` na v0.9g (2026-05-25), na v0.9o (2026-09-14) e na v0.9q (2026-09-22).
+Agora o pacote testa a existencia de `\l__head_text_tl` (variavel interna que so
+existe quando a chave se chama `text`) e edita com o nome certo; o resto da
+edicao e igual. A data exata da renomeacao entre 0.9q e 0.9y nao foi medida,
+por isso o teste e por existencia e nao por `\@ifpackagelater`. A data
+declarada e a da passagem que versionou o corpo (nao ha data de autoria
+anterior para este corpo). `-alfa`: nenhuma publicacao circulou com este corpo.
+
 ## 0.6.0-alfa — 2026/11/12
 
 `book-crpsp_acessivel.sty` e `crpsp-leg.sty` (0.3.1-alfa). Issue #35: o que o
