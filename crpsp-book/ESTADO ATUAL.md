@@ -104,6 +104,12 @@ Rodada sem o editor presente, no CRP8057, com um PR por tarefa a partir da
   podman; (d) `mwe_book_print` saiu com 3 páginas sem texto no nativo (1, 4 e
   23), contra 6 em branco na descrição do PR; (e) a régua completa e o
   veraPDF não foram reexecutados depois do merge da `main`.
+  **Atualização 04/12/2026 (CRP SP, CRP8057):** (a) resolvida pela issue #61.
+  A régua na imagem `rodada-20261031`, sobre a `main` em `67862d7` (com o #63),
+  mudou só `mwe_acessivel_book` (11→8 páginas) e `mwe_leg_headings` (4→3), com os
+  objetos iguais (125 e 43) e 0 erro de tagging. A queda vem dos versos em branco
+  que o padrão `web` tira. As duas linhas da `linha-base-podman.tsv` foram
+  regravadas. Quanto a (e), a régua do podman foi reexecutada, mas o veraPDF não.
 
 ---
 
